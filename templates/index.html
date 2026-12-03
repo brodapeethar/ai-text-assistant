@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Text Assistant</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>AI Text Assistant</h1>
+
+        <p>
+            Analyze text, identify keywords, detect sentiment,
+            and generate a simple summary.
+        </p>
+    </header>
+
+
+    <main>
+
+        <section class="input-card">
+
+            <form method="POST">
+
+                <label for="text">
+                    Enter your text
+                </label>
+
+                <textarea
+                    id="text"
+                    name="text"
+                    placeholder="Paste or type your text here..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Analyze Text
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% if result %}
+
+        <section class="results">
+
+            <h2>Analysis Results</h2>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>{{ result.word_count }}</h3>
+                    <p>Words</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>{{ result.character_count }}</h3>
+                    <p>Characters</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>{{ result.sentiment }}</h3>
+                    <p>Sentiment</p>
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>Keywords</h3>
+
+                <div class="keywords">
+
+                    {% for keyword, count in result.keywords %}
+
+                    <span>
+                        {{ keyword }} ({{ count }})
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h3>Summary</h3>
+
+                <p>
+                    {{ result.summary }}
+                </p>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            Built with Python, Flask, HTML and CSS
+        </p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
